@@ -407,7 +407,7 @@ class HipFileDiffWindow(QMainWindow):
 
     def setup_checkboxes(self):
         self.show_only_edited_checkbox = QCheckBox("Show only edited nodes")
-        self.show_only_edited_checkbox.stateChanged.connect(
+        self.show_only_edited_checkbox.toggled.connect(
             self.on_checkbox_toggled
         )
 
@@ -462,14 +462,14 @@ class HipFileDiffWindow(QMainWindow):
         self.source_treeview.model().invalidateFilter()
         self.target_treeview.model().invalidateFilter()
 
-    def on_checkbox_toggled(self, state) -> None:
+    def on_checkbox_toggled(self, checked: bool) -> None:
         """
         Handle the logic when "Show only edited nodes" checkbox is toggled.
 
         Args:
-        - state: Current state of the checkbox.
+        - checked: True if the checkbox is checked, False otherwise.
         """
-        if state == Qt.Checked:
+        if checked:
             self.source_model.show_only_edited = True
             self.target_model.show_only_edited = True
 

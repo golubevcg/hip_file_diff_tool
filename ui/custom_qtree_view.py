@@ -1,8 +1,9 @@
 import os
 from typing import List
 
-from hutil.Qt.QtWidgets import QTreeView, QMenu, QAction
+from hutil.Qt.QtWidgets import QTreeView, QMenu
 from hutil.Qt.QtCore import Qt, QModelIndex
+from ui.qt_compat import QAction, exec_compat
 from hutil.Qt.QtGui import QMouseEvent, QPainter, QPixmap, QIcon, QColor
 from ui.constants import ICONS_PATH
 from ui.ui_utils import generate_link_to_clipboard
@@ -127,7 +128,7 @@ class CustomQTreeView(QTreeView):
         """)
         menu.addAction(copy_path_action)
         menu.addAction(copy_link_action)
-        menu.exec_(event.globalPos())
+        exec_compat(menu, event.globalPos())
 
 
     def _copy_path_to_clipboard(self, item_path):

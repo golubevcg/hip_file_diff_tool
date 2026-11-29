@@ -29,7 +29,7 @@ class Overlay(QWidget):
         """
         super(Overlay, self).__init__(parent)
         palette = QPalette(self.palette())
-        palette.setColor(palette.Background, QColor(15, 15, 15, 128))
+        palette.setColor(QPalette.Window, QColor(15, 15, 15, 128))
         self.setPalette(palette)
         self.setAutoFillBackground(True)
 

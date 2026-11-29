@@ -1,6 +1,18 @@
 Changelog
 =========
 
+Version 1.2 (29 Nov 2026)
+--------------
+* Add Houdini 21/22 (PySide6) support while keeping PySide2 compatibility
+* Add ui/qt_compat.py: QAction import fallback
+  (Houdini's bundled Qt.py doesn't expose QAction under Qt6), plus IS_QT6 and exec_compat()
+* Use QCheckBox.toggled instead of checkStateChanged (Qt 6.7+ only)
+* Replace QPalette.Background (removed in Qt6) with QPalette.Window
+* Skip deprecated high-DPI attributes on Qt6
+* Fix ItemState enum for Python 3.13 (auto() after None)
+* README: generic hython path, supported/tested versions
+* Tested in Houdini 20.5.370 (PySide2), 21.0.631 and 22.0.368 (PySide6).
+
 Version 1.1 (07 Jan 2024)
 --------------
 * Added per node input connections for diff;
