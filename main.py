@@ -6,6 +6,7 @@ from ui.hip_file_diff_window import HipFileDiffWindow
 
 from hutil.Qt.QtWidgets import QApplication
 from hutil.Qt.QtCore import Qt
+from ui.qt_compat import IS_QT6, exec_compat
 
 
 def main():
@@ -32,12 +33,14 @@ def main():
     main_path = os.path.abspath(__file__)
     args.main_path = main_path
     
-    QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps)
-    QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, False)
+    if not IS_QT6:
+        # Qt6 always uses high-DPI scaling and pixmaps; these flags are deprecated there.
+        QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps)
+        QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, False)
     app = QApplication(sys.argv)
     window = HipFileDiffWindow(args)
     window.show()
-    sys.exit(app.exec_())
+    sys.exit(exec_compat(app))
 
 
 if __name__ == "__main__":
